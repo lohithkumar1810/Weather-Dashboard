@@ -1,0 +1,146 @@
+:root {
+  /* Light Theme */
+  --bg-color: #f0f8ff;
+  --text-color: #333333;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(0, 0, 0, 0.1);
+  --input-bg: rgba(255, 255, 255, 0.9);
+  --shadow: 0 4px 6px rgba(0,0,0,0.1);
+  --accent: #0066cc;
+  --gradient-bg: none;
+}
+
+[data-theme='dark-solid'] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --card-border: rgba(255, 255, 255, 0.1);
+  --input-bg: #2c2c2c;
+  --shadow: 0 4px 6px rgba(0,0,0,0.4);
+  --accent: #bb86fc;
+  --gradient-bg: none;
+}
+
+[data-theme='dark-gradient'] {
+  --bg-color: #0d1117;
+  --text-color: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.05); /* very transparent for glass effect */
+  --card-border: rgba(255, 255, 255, 0.15);
+  --input-bg: rgba(0, 0, 0, 0.4);
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --accent: #00d2ff;
+  --gradient-bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-bg, var(--bg-color));
+  background-color: var(--bg-color);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: var(--text-color);
+  min-height: 100vh;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+* { box-sizing: border-box; }
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.theme-selector {
+  display: flex;
+  gap: 10px;
+}
+
+.theme-btn {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--card-border);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.theme-btn:hover { background: var(--accent); color: #fff; }
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+.grid-cols-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-cols-5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+input.search-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: 30px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-color);
+  font-size: 1.1rem;
+  outline: none;
+  box-shadow: var(--shadow);
+  transition: all 0.2s;
+}
+
+input.search-input::placeholder { color: var(--text-color); opacity: 0.7; }
+input.search-input:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+.mt-4 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1rem; }
+.text-center { text-align: center; }
+
+.weather-icon {
+  width: 64px; height: 64px;
+}
+
+.temp-large {
+  font-size: 4rem;
+  font-weight: bold;
+  margin: 0;
+  background: linear-gradient(to right, var(--text-color), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
